@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-notebook-capture-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-notebook-capture-hero-zh-light.webp" width="100%" alt="dsh-notebook-capture 配图：fixture notebook 保存下来的单元 —— 执行顺序 1、3、2 记为 out_of_order，第 5 个单元从未运行，运行时 pip 安装与 /home/user/data.csv 绝对路径都记 warn —— 右侧是 issues 列表、notebook 的 sha256 与环境声明哈希，下方写明卡片只描述保存的文件">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-zh-light.webp" width="100%" alt="dsh-notebook-capture 配图：fixture notebook 保存下来的单元 —— 执行顺序 1、3、2 记为 out_of_order，第 5 个单元从未运行，运行时 pip 安装与 /home/user/data.csv 绝对路径都记 warn —— 右侧是 issues 列表、notebook 的 sha256 与环境声明哈希，下方写明卡片只描述保存的文件">
 </picture>
 
 # dsh-notebook-capture
@@ -27,8 +27,8 @@
 - **`nb_card`** — Markdown 卡片 + SARIF 2.1.0。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-notebook-capture-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-notebook-capture-flow-v5-light.svg" width="100%" alt="dsh-notebook-capture 结构图：保存下来的 .ipynb 在不执行的前提下被分析 —— 内核、执行顺序、import、运行时安装、种子、绝对路径与输出状态 —— 再对 notebook 与每个环境声明文件计算哈希，存为逐条问题的 REP 证据，并渲染成 Markdown 卡片与 SARIF 2.1.0；结论留给审阅人">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-flow-v5-light.svg" width="100%" alt="dsh-notebook-capture 结构图：保存下来的 .ipynb 在不执行的前提下被分析 —— 内核、执行顺序、import、运行时安装、种子、绝对路径与输出状态 —— 再对 notebook 与每个环境声明文件计算哈希，存为逐条问题的 REP 证据，并渲染成 Markdown 卡片与 SARIF 2.1.0；结论留给审阅人">
 </picture>
 
 *结构：分析 → 捕获 → 报告；`analysis.issues[]` 与 `capture` 是两条输出，`nb_card` 把它们渲染成 Markdown 与 SARIF 2.1.0。图内只有工具名与字段名，五语共用同一张结构图。*
@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 
 ## 评测
 
-![dsh-notebook-capture 测试套件：4 个测试文件的真实运行 —— 6 个解析与分析测试、8 个运行时与工具测试、挂载契约与 2 个插件测试全部通过](docs/assets/dsh-notebook-capture-demo.gif)
+![dsh-notebook-capture 测试套件：4 个测试文件的真实运行 —— 6 个解析与分析测试、8 个运行时与工具测试、挂载契约与 2 个插件测试全部通过](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 
 *动图是 2026-11-21 真实运行的 `pnpm test` 输出（4 个测试文件、17 个测试）。插件没有 CLI，它自己的测试套件就是那次运行 —— 解析、执行顺序检测、带 REP 记录的 capture，以及卡片。*
 

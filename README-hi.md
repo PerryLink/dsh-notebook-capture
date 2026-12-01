@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-notebook-capture-hero-en-dark.webp">
-  <img src="docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: fixture notebook की सहेजी गई cells — execution order 1, 3, 2 जिसे out_of_order के रूप में चिह्नित किया गया, cell 5 जो कभी नहीं चला, runtime में एक pip install और /home/user/data.csv absolute path — सभी warn; दाईं ओर issue सूची, notebook का sha256 और environment hashes, नीचे सहेजी गई फ़ाइल से जुड़ी चेतावनी">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: fixture notebook की सहेजी गई cells — execution order 1, 3, 2 जिसे out_of_order के रूप में चिह्नित किया गया, cell 5 जो कभी नहीं चला, runtime में एक pip install और /home/user/data.csv absolute path — सभी warn; दाईं ओर issue सूची, notebook का sha256 और environment hashes, नीचे सहेजी गई फ़ाइल से जुड़ी चेतावनी">
 </picture>
 
 # dsh-notebook-capture
@@ -27,8 +27,8 @@
 - **`nb_card`** — Markdown card + SARIF 2.1.0.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-notebook-capture-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-notebook-capture-flow-v5-light.svg" width="100%" alt="dsh-notebook-capture संरचना: सहेजा गया .ipynb बिना execution के विश्लेषित होता है — kernel, execution order, imports, runtime installs, seeds, absolute paths और output state — फिर notebook और हर environment declaration का hash लिया जाता है, हर issue के लिए एक check के साथ REP evidence के रूप में रखा जाता है, और Markdown card व SARIF 2.1.0 में render होता है; निर्णय समीक्षक के पास रहता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-flow-v5-light.svg" width="100%" alt="dsh-notebook-capture संरचना: सहेजा गया .ipynb बिना execution के विश्लेषित होता है — kernel, execution order, imports, runtime installs, seeds, absolute paths और output state — फिर notebook और हर environment declaration का hash लिया जाता है, हर issue के लिए एक check के साथ REP evidence के रूप में रखा जाता है, और Markdown card व SARIF 2.1.0 में render होता है; निर्णय समीक्षक के पास रहता है">
 </picture>
 
 *संरचना: analyze → capture → report; `analysis.issues[]` और `capture` दो outputs हैं, और `nb_card` उन्हें Markdown व SARIF 2.1.0 के रूप में render करता है। आरेख के भीतर केवल असली tool और field नाम हैं, इसलिए एक ही चित्र पाँचों भाषाओं के लिए है।*
@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 
 ## मूल्यांकन
 
-![dsh-notebook-capture टेस्ट सूट: 4 टेस्ट फ़ाइलों की असली रन — 6 analysis टेस्ट, 8 runtime व tool टेस्ट, mount contract और 2 plugin टेस्ट सभी पास](docs/assets/dsh-notebook-capture-demo.gif)
+![dsh-notebook-capture टेस्ट सूट: 4 टेस्ट फ़ाइलों की असली रन — 6 analysis टेस्ट, 8 runtime व tool टेस्ट, mount contract और 2 plugin टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 
 *एनिमेटेड: 2026-11-21 की असली `pnpm test` output (4 टेस्ट फ़ाइलें, 17 टेस्ट)। इस plugin का CLI नहीं है, इसलिए उसका अपना suite ही वह रन है — parsing, execution-order detection, REP record के साथ capture, और card।*
 
