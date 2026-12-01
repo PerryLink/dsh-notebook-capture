@@ -11,7 +11,7 @@
 
 *不执行、只读取 `.ipynb` JSON：内核、执行顺序、import、运行时安装、随机种子、绝对路径、输出状态，以及 notebook 及其环境声明文件的哈希——产出 REP 证据和 Markdown 卡片。*
 
-[English](README.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
+[English](README.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-brightgreen.svg)]()
