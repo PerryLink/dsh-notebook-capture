@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-zh-light.webp" width="100%" alt="dsh-notebook-capture 配图：fixture notebook 保存下来的单元 —— 执行顺序 1、3、2 记为 out_of_order，第 5 个单元从未运行，运行时 pip 安装与 /home/user/data.csv 绝对路径都记 warn —— 右侧是 issues 列表、notebook 的 sha256 与环境声明哈希，下方写明卡片只描述保存的文件">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png" width="100%" alt="dsh-notebook-capture 真实工具结果卡片：DeepSeek Harness Web UI 中 nb_card 工具调用展开后的输入参数与工具真实返回的输出">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>nb_card</code> 工具结果的真实渲染——输入为仓内 `test/fixtures.ts` 的合成 notebook 夹具（5 个 cell、执行顺序 1/3/2、seed 42、绝对路径、未执行 cell），输出是工具真实生成的捕获卡片：notebook sha256、requirements.txt 哈希、导入项、seed 与逐条问题建议。会话由真实工具输出构造成 fixture 再交给宿主读取并渲染，非示意图。</sub>
 
 # dsh-notebook-capture
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **能在你机器上跑通的 notebook，还不等于可复现。请记录保存下来的文件到底写了什么。**
 
@@ -107,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 - notebook JSON 视为数据；单元源码永远不会被执行。
 
 ## 评测
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png`：工具的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH dsh-v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；本仓无 `samples/quickstart`，输入来源与构造说明逐仓记在 `capture.json` 的 `input_constructed`/`input_note` 与同批 `spec-<repo>.json`；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用，均为示意图。
 
 ![dsh-notebook-capture 测试套件：4 个测试文件的真实运行 —— 6 个解析与分析测试、8 个运行时与工具测试、挂载契约与 2 个插件测试全部通过](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 

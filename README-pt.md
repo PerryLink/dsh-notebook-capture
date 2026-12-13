@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: as células salvas do notebook de fixture — ordem de execução 1, 3, 2 marcada como out_of_order, a célula 5 nunca executada, uma instalação pip em tempo de execução e o caminho absoluto /home/user/data.csv em warn — com a lista de issues, o sha256 do notebook e os hashes de ambiente à direita, e o aviso sobre o arquivo salvo abaixo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-notebook-capture: a chamada nb_card expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real da ferramenta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>nb_card</code> — a entrada é o fixture de notebook sintético de `test/fixtures.ts` do repositório (5 células, ordem de execução 1/3/2, seed 42, um caminho absoluto, uma célula nunca executada), e a saída é o cartão de captura real da ferramenta: sha256 do notebook, hash do requirements.txt, imports, seeds e sugestões por incidência. A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-notebook-capture
 
-Versão atual `0.1.11`。
+Versão atual `0.1.12`。
 
 **Um notebook que roda na sua máquina ainda não é reproduzível. Capture o que o arquivo salvo realmente diz.**
 
@@ -107,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 - O JSON do notebook é tratado como dado; o código das células nunca é executado.
 
 ## Avaliação
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png`: a saída real da ferramenta foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH dsh-v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; este repositório não inclui `samples/quickstart`, pelo que cada captura regista a origem da sua entrada em `input_constructed`/`input_note` no `capture.json` e no `spec-<repo>.json` do lote; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas e continuam a ser mockups ilustrativos.
 
 ![Suíte de testes do dsh-notebook-capture: uma mockup ilustrativo (saída real renderizada) dos 4 arquivos de teste — 6 testes de análise, 8 testes de runtime e ferramentas, o contrato de montagem e 2 testes de plugin passam](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 

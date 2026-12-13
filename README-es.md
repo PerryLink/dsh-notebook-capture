@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: las celdas guardadas del notebook de fixture — orden de ejecución 1, 3, 2 marcado como out_of_order, la celda 5 nunca ejecutada, una instalación pip en tiempo de ejecución y la ruta absoluta /home/user/data.csv en warn — con la lista de issues, el sha256 del notebook y los hashes de entorno a la derecha, y la advertencia sobre el archivo guardado debajo">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-notebook-capture: la llamada nb_card expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y la salida real de la herramienta">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>nb_card</code> — la entrada es el fixture de notebook sintético de `test/fixtures.ts` del repositorio (5 celdas, orden de ejecución 1/3/2, seed 42, una ruta absoluta, una celda nunca ejecutada), y la salida es la tarjeta de captura real de la herramienta: sha256 del notebook, hash de requirements.txt, imports, seeds y sugerencias por incidencia. La sesión es un fixture construido a partir de la salida real de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-notebook-capture
 
-Versión actual `0.1.11`。
+Versión actual `0.1.12`。
 
 **Un notebook que se ejecuta en tu máquina todavía no es reproducible. Captura lo que el archivo guardado dice realmente.**
 
@@ -107,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 - El JSON del notebook se trata como datos; el código de las celdas nunca se ejecuta.
 
 ## Evaluación
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png`: la salida real de la herramienta se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH dsh-v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; este repositorio no incluye `samples/quickstart`, así que cada captura registra el origen de su entrada en `input_constructed`/`input_note` dentro de `capture.json` y en el `spec-<repo>.json` del lote; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos y siguen siendo mockups ilustrativos.
 
 ![Suite de pruebas de dsh-notebook-capture: una mockup ilustrativo (salida real renderizada) de los 4 archivos de prueba — 6 pruebas de análisis, 8 pruebas de runtime y herramientas, el contrato de montaje y 2 pruebas de plugin pasan](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 

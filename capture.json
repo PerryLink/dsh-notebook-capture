@@ -1,0 +1,63 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-notebook-capture",
+  "storyboard": [
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/scripts/gen-specs-y.mjs",
+    "$ node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-y/spec-dsh-notebook-capture.json"
+  ],
+  "commands": [
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/scripts/gen-specs-y.mjs",
+    "node 00-live/fleet-2026-12-13/assets/toolview-capture/build-sessions.mjs <DSH_HOME>/sessions fixtures-y/spec-dsh-notebook-capture.json"
+  ],
+  "renderer": "fixtures-y/scripts/gen-specs-y.mjs + fixtures-y/scripts/capture-real-y.mjs (toolview pipeline)",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH dsh-v0.3.0-rc.1 Web UI and captured with Playwright. Because these repositories ship no samples/quickstart, each capture records its input origin in capture.json as input_constructed: true plus an input_note.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "input_constructed": true,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T14:18:20.110Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-notebook-capture-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/toolview-notebook-capture-20261213/session.v4.jsonl",
+      "tool": "nb_card",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-y/spec-dsh-notebook-capture.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-y/scripts/capture-real-y.mjs <token-url-file> toolview-notebook-capture-20261213 nb_card docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"nb_card\"]",
+        "card_state_ok": "[data-tool=\"nb_card\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity]",
+        "expand_card": "[data-tool=\"nb_card\"] [data-disclosure-row]"
+      },
+      "input_note": "The repository ships no samples/quickstart and ships no .ipynb file. The tool input is the fixture notebook from the repo's own test/fixtures.ts (fixtureNotebook(), imported and serialized) plus the test's requirements.txt pin, materialized in an isolated /tmp workspace; the record store is also under /tmp so the repo stays clean. The output is the tool's genuine render() text.",
+      "assertions": [
+        "the fixture session declares 3 real tool calls (nb_analyze → nb_capture → nb_card on the real capture object); the capture expands the [data-tool=\"nb_card\"] card",
+        "card data-state == \"ok\"; the turn activity group \"tools\" (\"已调用工具\") is expanded",
+        "card innerText contains \"nb_card\" and the real notebook hash 4e5fd0fb58e7cf74bceb0f2806c93c8d58e8f9b2bee77f0c7d71d0ee9cee979c",
+        "output is the tool's real render() text starting \"# Notebook capture card\", with \"**Cells:** 5 (4 code, 1 markdown) · **executed:** 3 · **out of order:** yes\", the requirements.txt hash row and the out_of_order issue detail \"execution counts are not increasing: 1, 3, 2\"",
+        "the same fixture session contains the real nb_analyze output (\"5 cell(s) / 4 code; out-of-order yes; seeds 1; issues 5\") and nb_capture output (sha256=4e5fd0fb58e7…, 1 env file, 5 issues)",
+        "input construction recorded: the notebook is the repo's own test/fixtures.ts fixture, materialized in an isolated /tmp workspace; the repo ships no .ipynb and stays clean",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "36421c120a1defd6b3a098d749c34329eb52ca5e1054735f7a0210cf2c08a854",
+      "image_bytes": 106972,
+      "version": "0.1.12",
+      "alt": "dsh-notebook-capture real tool-result card: the nb_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the nb_card tool result from a fixture session built with the plugin's real output. The notebook is the repo's own fixtureNotebook() from test/fixtures.ts (materialized in an isolated /tmp workspace): sha256 4e5fd0fb…, requirements.txt hashed next to it, 5 cells (4 code, 1 markdown) with 3 executed and out-of-order execution 1→3→2, kernel Python 3.11.5, imports numpy/pandas, np.random.seed(42), and each issue with a concrete suggestion. The same turn made real nb_analyze and nb_capture calls. Not a mockup: the card proves what the saved file says, not that it reproduces its outputs."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png"
+}

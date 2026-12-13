@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: the fixture notebook's saved cells — execution order 1, 3, 2 flagged out_of_order, cell 5 never run, a runtime pip install and the /home/user/data.csv absolute path all warning — with the issue list, notebook sha256 and environment hashes on the right and the saved-file caveat below">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png" width="100%" alt="dsh-notebook-capture real tool-result card: the nb_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>nb_card</code> tool result — the input is the synthetic notebook fixture from the repo's `test/fixtures.ts` (5 cells, execution order 1/3/2, seed 42, an absolute path, one never-run cell), and the output is the tool's genuine capture card: notebook sha256, requirements.txt hash, imports, seeds and per-issue suggestions. The session is a fixture built from the real tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-notebook-capture
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **A notebook that runs on your machine is not yet reproducible. Capture what the saved file actually says.**
 
@@ -107,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 - Notebook JSON is treated as data; cell source is never executed.
 
 ## Evaluation
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png`: the tool's genuine output was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH dsh-v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; this repository ships no `samples/quickstart`, so each capture records where its input comes from under `input_constructed`/`input_note` in `capture.json` and in the batch `spec-<repo>.json`; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links and remain illustrative mockups.
 
 ![dsh-notebook-capture test suite: a real run of the 4 test files — 6 analysis tests, 8 runtime and tool tests, the mount contract and 2 plugin tests all pass](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 

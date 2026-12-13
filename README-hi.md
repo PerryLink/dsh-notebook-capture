@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-hero-en-light.webp" width="100%" alt="dsh-notebook-capture: fixture notebook की सहेजी गई cells — execution order 1, 3, 2 जिसे out_of_order के रूप में चिह्नित किया गया, cell 5 जो कभी नहीं चला, runtime में एक pip install और /home/user/data.csv absolute path — सभी warn; दाईं ओर issue सूची, notebook का sha256 और environment hashes, नीचे सहेजी गई फ़ाइल से जुड़ी चेतावनी">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png" width="100%" alt="dsh-notebook-capture का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में nb_card कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल का वास्तविक आउटपुट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>nb_card</code> टूल-परिणाम का Web UI रेंडर — इनपुट रिपॉज़िटरी के `test/fixtures.ts` का संश्लेषित notebook fixture है (5 सेल, निष्पादन क्रम 1/3/2, seed 42, एक निरपेक्ष पथ, एक कभी न चलाया गया सेल), और आउटपुट टूल का वास्तविक कैप्चर कार्ड है: notebook sha256, requirements.txt हैश, imports, seeds और प्रत्येक समस्या का सुझाव। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-notebook-capture
 
-वर्तमान संस्करण `0.1.11`।
+वर्तमान संस्करण `0.1.12`।
 
 **आपकी मशीन पर चलने वाला notebook अभी reproducible नहीं है। जो सहेजी गई फ़ाइल वास्तव में कहती है, उसी को capture करें।**
 
@@ -107,6 +106,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 - notebook JSON को data माना जाता है; cells का source कभी नहीं चलाया जाता।
 
 ## मूल्यांकन
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png`: टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH dsh-v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; इस रिपॉज़िटरी में `samples/quickstart` नहीं है, इसलिए प्रत्येक कैप्चर अपने इनपुट का स्रोत `capture.json` और बैच के `spec-<repo>.json` में `input_constructed`/`input_note` के रूप में दर्ज करता है; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं और इलस्ट्रेटिव mockups ही हैं।
 
 ![dsh-notebook-capture टेस्ट सूट: 4 टेस्ट फ़ाइलों की इलस्ट्रेटिव मॉकअप — 6 analysis टेस्ट, 8 runtime व tool टेस्ट, mount contract और 2 plugin टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 
