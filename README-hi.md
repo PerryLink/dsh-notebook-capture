@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 
 ## मूल्यांकन
 
-![dsh-notebook-capture टेस्ट सूट: 4 टेस्ट फ़ाइलों की असली रन — 6 analysis टेस्ट, 8 runtime व tool टेस्ट, mount contract और 2 plugin टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
+![dsh-notebook-capture टेस्ट सूट: 4 टेस्ट फ़ाइलों की इलस्ट्रेटिव मॉकअप — 6 analysis टेस्ट, 8 runtime व tool टेस्ट, mount contract और 2 plugin टेस्ट सभी पास](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 
 *एनिमेटेड: 2026-11-21 की असली `pnpm test` output (4 टेस्ट फ़ाइलें, 17 टेस्ट)। इस plugin का CLI नहीं है, इसलिए उसका अपना suite ही वह रन है — parsing, execution-order detection, REP record के साथ capture, और card।*
 

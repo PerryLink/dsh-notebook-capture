@@ -7,7 +7,7 @@
 
 # dsh-notebook-capture
 
-当前版本 `0.1.8`。
+当前版本 `0.1.9`。
 
 **A notebook that runs on your machine is not yet reproducible. Capture what the saved file actually says.**
 
@@ -109,6 +109,8 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 ## Evaluation
 
 ![dsh-notebook-capture test suite: a real run of the 4 test files — 6 analysis tests, 8 runtime and tool tests, the mount contract and 2 plugin tests all pass](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *Animated: the real `pnpm test` output on 2026-11-21 (4 test files, 17 tests). The plugin has no CLI, so its own suite is the run — parsing, execution-order detection, capture with a REP record, and the card.*
 

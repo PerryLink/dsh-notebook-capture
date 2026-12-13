@@ -106,7 +106,7 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 
 ## Avaliação
 
-![Suíte de testes do dsh-notebook-capture: uma execução real dos 4 arquivos de teste — 6 testes de análise, 8 testes de runtime e ferramentas, o contrato de montagem e 2 testes de plugin passam](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
+![Suíte de testes do dsh-notebook-capture: uma mockup ilustrativo (saída real renderizada) dos 4 arquivos de teste — 6 testes de análise, 8 testes de runtime e ferramentas, o contrato de montagem e 2 testes de plugin passam](https://raw.githubusercontent.com/PerryLink/dsh-notebook-capture/main/docs/assets/dsh-notebook-capture-demo.gif)
 
 *Animado: a saída real de `pnpm test` em 2026-11-21 (4 arquivos de teste, 17 testes). O plugin não tem CLI, então a própria suíte é a execução — parsing, detecção de ordem de execução, captura com registro REP e o cartão.*
 
