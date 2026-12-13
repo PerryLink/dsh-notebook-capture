@@ -7,6 +7,7 @@
 ### Fixed
 
 - Docs: removed a duplicated compatibility section and a reference to a non-existent `docs/compatibility.md` (five-language parity).
+- Docs: sync the five-language README version lines with `package.json` (0.1.11); `README.md` still said 0.1.9 and the four translations had no version line.
 
 ## [0.1.10] - 2026-12-13
 

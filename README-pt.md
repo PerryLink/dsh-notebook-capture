@@ -7,6 +7,8 @@
 
 # dsh-notebook-capture
 
+Versão atual `0.1.11`。
+
 **Um notebook que roda na sua máquina ainda não é reproduzível. Capture o que o arquivo salvo realmente diz.**
 
 *Lê o JSON do `.ipynb` sem executá-lo: kernel, ordem de execução, imports, instalações em tempo de execução, sementes, caminhos absolutos, estado das saídas e hashes do notebook e das suas declarações de ambiente — como evidência REP e cartão Markdown.*

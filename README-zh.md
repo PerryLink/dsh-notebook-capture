@@ -7,6 +7,8 @@
 
 # dsh-notebook-capture
 
+当前版本 `0.1.11`。
+
 **能在你机器上跑通的 notebook，还不等于可复现。请记录保存下来的文件到底写了什么。**
 
 *不执行、只读取 `.ipynb` JSON：内核、执行顺序、import、运行时安装、随机种子、绝对路径、输出状态，以及 notebook 及其环境声明文件的哈希——产出 REP 证据和 Markdown 卡片。*

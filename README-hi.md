@@ -7,6 +7,8 @@
 
 # dsh-notebook-capture
 
+वर्तमान संस्करण `0.1.11`।
+
 **आपकी मशीन पर चलने वाला notebook अभी reproducible नहीं है। जो सहेजी गई फ़ाइल वास्तव में कहती है, उसी को capture करें।**
 
 *`.ipynb` JSON को बिना चलाए पढ़ता है: kernel, execution order, imports, runtime installs, seeds, absolute paths, output state, और notebook व उसकी environment declarations के hashes — REP evidence और Markdown card के रूप में।*
