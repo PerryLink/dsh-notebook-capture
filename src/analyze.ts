@@ -98,23 +98,43 @@ function sourceOf(value: unknown): string {
 export function parseNotebook(text: string): Notebook {
   let parsed: unknown
   try {
-    parsed = JSON.parse(text)
+    // Jupyter and some editors write a UTF-8 BOM; JSON.parse rejects it even
+    // though the notebook itself is valid JSON.
+    parsed = JSON.parse(text.replace(/^\uFEFF/u, ''))
   } catch (error) {
     throw new NotebookError('INVALID_JSON', `notebook is not valid JSON: ${(error as Error).message}`)
   }
-  const record = parsed as { nbformat?: unknown; cells?: unknown; metadata?: unknown }
-  if (typeof record !== 'object' || record === null || !Array.isArray(record.cells)) {
+  const record = parsed as { nbformat?: unknown; cells?: unknown; worksheets?: unknown; metadata?: unknown } | null
+  if (typeof record !== 'object' || record === null) {
     throw new NotebookError('NOT_NOTEBOOK', 'the JSON has no cells array; this is not a Jupyter notebook')
   }
-  const cells: NotebookCell[] = (record.cells as unknown[]).map(value => {
+  // nbformat 4 stores cells at the top level; nbformat 3 nests them under
+  // worksheets[].cells and code cells use `input`/`prompt_number`.
+  let rawCells: unknown[] | undefined
+  if (Array.isArray(record.cells)) rawCells = record.cells
+  else if (Array.isArray(record.worksheets)) {
+    rawCells = []
+    for (const worksheet of record.worksheets) {
+      const worksheetRecord = worksheet as { cells?: unknown } | null
+      if (typeof worksheetRecord !== 'object' || worksheetRecord === null || !Array.isArray(worksheetRecord.cells)) {
+        throw new NotebookError('NOT_NOTEBOOK', 'every notebook worksheet must carry a cells array')
+      }
+      rawCells.push(...worksheetRecord.cells)
+    }
+  }
+  if (rawCells === undefined) {
+    throw new NotebookError('NOT_NOTEBOOK', 'the JSON has no cells array; this is not a Jupyter notebook')
+  }
+  const cells: NotebookCell[] = rawCells.map(value => {
     if (typeof value !== 'object' || value === null || Array.isArray(value)) {
       throw new NotebookError('NOT_NOTEBOOK', 'every notebook cell must be a JSON object')
     }
     const cell = value as Record<string, unknown>
+    const executionCount = typeof cell['execution_count'] === 'number' ? cell['execution_count'] : typeof cell['prompt_number'] === 'number' ? cell['prompt_number'] : undefined
     return {
       cellType: typeof cell['cell_type'] === 'string' ? cell['cell_type'] : 'code',
-      source: sourceOf(cell['source']),
-      ...(typeof cell['execution_count'] === 'number' ? { executionCount: cell['execution_count'] } : {}),
+      source: sourceOf(cell['source'] ?? cell['input']),
+      ...(executionCount === undefined ? {} : { executionCount }),
       outputs: Array.isArray(cell['outputs']) ? cell['outputs'].length : 0,
     }
   })
@@ -130,8 +150,14 @@ export function parseNotebook(text: string): Notebook {
 /** Extract imports from one cell. */
 function importsOf(source: string, cell: number): ImportFinding[] {
   const found: ImportFinding[] = []
-  for (const match of source.matchAll(/^\s*(?:import|from)\s+([A-Za-z_][\w.]*)/gmu)) found.push({ module: match[1]!, cell })
-  for (const match of source.matchAll(/^\s*(?:library|require)\(\s*["']?([A-Za-z][\w.]*)/gmu)) found.push({ module: match[1]!, cell })
+  for (const match of source.matchAll(/^\s*import\s+(.+)$/gmu)) {
+    for (const part of match[1]!.split(',')) {
+      const module = /^\s*([A-Za-z_][\w.]*)/u.exec(part)?.[1]
+      if (module !== undefined) found.push({ module, cell })
+    }
+  }
+  for (const match of source.matchAll(/^\s*from\s+([A-Za-z_][\w.]*)/gmu)) found.push({ module: match[1]!, cell })
+  for (const match of source.matchAll(/(?:^|;)\s*(?:library|require)\(\s*["']?([A-Za-z][\w.]*)/gmu)) found.push({ module: match[1]!, cell })
   return found
 }
 
@@ -152,6 +178,7 @@ function seedsOf(source: string, cell: number): SeedFinding[] {
     { pattern: 'set.seed', regex: /\bset\.seed\(\s*(\d+)/gu },
     { pattern: 'torch.manual_seed', regex: /torch\.manual_seed\(\s*(\d+)/gu },
     { pattern: 'tf.random.set_seed', regex: /tf\.random\.set_seed\(\s*(\d+)/gu },
+    { pattern: 'np.random.default_rng', regex: /default_rng\(\s*(?:seed\s*=\s*)?(\d+)/gu },
     { pattern: 'random_state', regex: /random_state\s*=\s*(\d+)/gu },
   ]
   for (const { pattern, regex } of patterns) {

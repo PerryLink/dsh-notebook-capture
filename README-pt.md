@@ -6,7 +6,7 @@
 
 # dsh-notebook-capture
 
-Versão atual `0.1.12`。
+Versão atual `0.1.13`。
 
 **Um notebook que roda na sua máquina ainda não é reproduzível. Capture o que o arquivo salvo realmente diz.**
 
@@ -78,9 +78,9 @@ Versão atual `0.1.12`。
 
 | | |
 |---|---|
-| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12); peer `>=0.2.1-0 <0.3.0 \|\| >=0.2.2-0 <0.3.0 \|\| >=0.2.3-0 <0.3.0-0` |
+| DeepSeek Harness | **`dsh-v0.3.0-rc.1`** (verificado em 2026-12-12); peer `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.9.0` (testado em `24.22.1`), apenas ESM |
-| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1` |
+| Peers | `@perrylink/dsh-research-core ^0.1.0`, `@deepseek-ai/cordis ^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/schemastery ^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` |
 | Dependências em tempo de execução | **zero** |
 
 ```sh
@@ -95,7 +95,7 @@ dsh --profile <name> --dump-config | grep dsh-notebook-capture
 | `enabled` | `true` | `false` não monta nada |
 | `root` | `.notebook-capture` | raiz de armazenamento e registros |
 | `workspaceRoot` | `process.cwd()` | os caminhos de notebook devem resolver dentro dela |
-| `maxBytes` | `10485760` | limite do arquivo ou do texto do notebook (falha, nunca trunca) |
+| `maxBytes` | `10485760` | limite do arquivo ou texto do notebook e dos arquivos de ambiente adjacentes (falha, nunca trunca) |
 | `persist` | `true` | guarda o notebook como evidência REP + registro |
 
 ## Limites de segurança

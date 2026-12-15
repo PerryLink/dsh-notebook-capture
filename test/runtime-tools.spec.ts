@@ -69,6 +69,15 @@ describe('runtime', () => {
     await expect(tiny.analyze({ text: fixtureNotebook() })).rejects.toMatchObject({ code: 'TOO_LARGE' })
   })
 
+  it('applies maxBytes to adjacent environment files', async () => {
+    const limit = Buffer.byteLength(fixtureNotebook(), 'utf8') + 10
+    await writeFile(path.join(workspace, 'requirements.txt'), 'x'.repeat(limit + 100), 'utf8')
+    const sized = new NotebookRuntime({ config: resolveConfig({ workspaceRoot: workspace, root: store, maxBytes: limit }), now: () => AT })
+    const result = await sized.capture({ path: 'analysis.ipynb' })
+    expect(result.capture.environment).toEqual([])
+    expect(result.capture.warnings.join(' ')).toContain('not hashed')
+  })
+
   it.runIf(process.platform !== 'win32')('rejects a symlink that escapes the workspace', async () => {
     const outside = await mkdtemp(path.join(tmpdir(), 'nb-outside-'))
     try {

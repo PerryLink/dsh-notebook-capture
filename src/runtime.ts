@@ -156,7 +156,7 @@ export class NotebookRuntime {
       if (error instanceof NotebookError) throw new NbError(error.code, error.message)
       throw error
     }
-    const capture = await buildCapture(path.dirname(file.absolute), file.absolute, analysis, this.iso())
+    const capture = await buildCapture(path.dirname(file.absolute), file.absolute, analysis, this.iso(), this.config.maxBytes)
     const persist = request.persist ?? this.config.persist
     if (!persist) return { capture }
     const checks: CheckResult[] = analysis.issues.map((issue, index) => ({

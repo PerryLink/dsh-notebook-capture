@@ -21,6 +21,22 @@ describe('parse', () => {
     expect(() => parseNotebook('{"cells":[null]}')).toThrow(/cell must be a JSON object/u)
     expect(() => parseNotebook('{"cells":[{"cell_type":"code"}]}')).not.toThrow()
   })
+
+  it('accepts a UTF-8 BOM and legacy nbformat 3 worksheets', () => {
+    const nb3 = JSON.stringify({
+      nbformat: 3,
+      nbformat_minor: 0,
+      metadata: {},
+      worksheets: [
+        { cells: [{ cell_type: 'code', input: 'import numpy as np\nnp.random.seed(7)', prompt_number: 2, outputs: [] }] },
+      ],
+    })
+    const notebook = parseNotebook('\uFEFF' + nb3)
+    expect(notebook.nbformat).toBe(3)
+    expect(notebook.cells).toEqual([
+      { cellType: 'code', source: 'import numpy as np\nnp.random.seed(7)', executionCount: 2, outputs: 0 },
+    ])
+  })
 })
 
 describe('analysis', () => {
@@ -54,5 +70,17 @@ describe('analysis', () => {
 
   it('reports a kernel and language version', () => {
     expect(analysis.kernel).toMatchObject({ name: 'python3', language: 'python', version: '3.11.5' })
+  })
+
+  it('captures multiple imports on one line and default_rng seeds', () => {
+    const notebook = parseNotebook(JSON.stringify({
+      cells: [
+        { cell_type: 'code', execution_count: 1, source: 'import numpy, pandas\nrng = np.random.default_rng(42)\n' },
+        { cell_type: 'code', execution_count: 2, source: 'library(a); library(b)\n' },
+      ],
+    }))
+    const result = analyzeNotebook(notebook)
+    expect(result.imports.map(finding => finding.module)).toEqual(['numpy', 'pandas', 'a', 'b'])
+    expect(result.seeds[0]).toMatchObject({ pattern: 'np.random.default_rng', value: 42 })
   })
 })
