@@ -6,7 +6,7 @@
 
 # dsh-notebook-capture
 
-Versión actual `0.1.14`。
+Versión actual `0.1.15`。
 
 **Un notebook que se ejecuta en tu máquina todavía no es reproducible. Captura lo que el archivo guardado dice realmente.**
 

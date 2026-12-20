@@ -6,7 +6,7 @@
 
 # dsh-notebook-capture
 
-当前版本 `0.1.14`。
+当前版本 `0.1.15`。
 
 **A notebook that runs on your machine is not yet reproducible. Capture what the saved file actually says.**
 
