@@ -3,7 +3,7 @@
 # Every key below is a Config field (Schemastery schema); invalid values fail the
 # profile load loudly. Only the .ipynb JSON is read; nothing is executed.
 - insert:
-    - id: dsh-notebook-capture
+    - id: perrylink-notebook-capture
       name: dsh-notebook-capture
       config:
         enabled: true
