@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "Notebook 复现采集",
-    "description": "能在你机器上跑通的 notebook，还不等于可复现。不执行、只读取 .ipynb：内核、执行顺序、import、运行时安装、随机种子、绝对路径、输出状态与哈希。"
+    "description": "面向 DeepSeek Harness 的 Jupyter Notebook 静态复现采集插件：解析 .ipynb 内核、执行顺序、依赖导入、随机种子、路径与输出状态，并封装为 REP 证据卡。",
+    "detail": "通过 nb_analyze、nb_capture 与 nb_card 三个工具静态读取 .ipynb JSON 及邻近环境清单（requirements.txt、environment.yml、pyproject.toml、renv.lock、Dockerfile 等），计算 SHA-256 哈希并输出不可变 REP 证据、Markdown 报告卡与 SARIF 2.1.0。"
   }
 }

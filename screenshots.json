@@ -1,30 +1,9 @@
 [
   {
-    "path": "docs/assets/dsh-notebook-capture-hero-en-light.webp",
-    "kind": "hero",
-    "alt": "dsh-notebook-capture generated hero banner (English, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-notebook-capture-hero-zh-light.webp",
-    "kind": "hero",
-    "alt": "dsh-notebook-capture generated hero banner (Chinese, light)",
-    "caption": "Illustrative mockup: generated hero banner retained for external links; the README hero is now the real tool-result-card screenshot.",
-    "illustrative": true
-  },
-  {
-    "path": "docs/assets/dsh-notebook-capture-demo.gif",
-    "kind": "demo",
-    "alt": "Animated dsh-notebook-capture terminal session",
-    "caption": "Illustrative mockup: generated demo frames retained for external links.",
-    "illustrative": true
-  },
-  {
     "path": "docs/assets/dsh-notebook-capture-tool-card-2026-12-13.png",
     "kind": "tool-result-card",
     "alt": "dsh-notebook-capture real tool-result card: the nb_card call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's genuine output",
-    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the nb_card tool result from a fixture session built with the plugin's real output. The notebook is the repo's own fixtureNotebook() from test/fixtures.ts (materialized in an isolated /tmp workspace): sha256 4e5fd0fb…, requirements.txt hashed next to it, 5 cells (4 code, 1 markdown) with 3 executed and out-of-order execution 1→3→2, kernel Python 3.11.5, imports numpy/pandas, np.random.seed(42), and each issue with a concrete suggestion. The same turn made real nb_analyze and nb_capture calls. Not a mockup: the card proves what the saved file says, not that it reproduces its outputs.",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the nb_card tool result from a fixture session built with the plugin's real output. The notebook is the repo's own fixtureNotebook() from test/fixtures.ts (materialized in an isolated /tmp workspace): sha256 4e5fd0fb…, requirements.txt hashed next to it, 5 cells (4 code, 1 markdown) with 3 executed and out-of-order execution 1→3→2, kernel Python 3.11.5, imports numpy/pandas, np.random.seed(42), and each issue with a concrete suggestion.",
     "real": true,
     "input_constructed": true,
     "dsh_version": "dsh-v0.3.0-rc.1",

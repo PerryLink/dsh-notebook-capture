@@ -1,6 +1,7 @@
 {
   "meta": {
-    "title": "Notebook Capture",
-    "description": "A notebook that runs on your machine is not yet reproducible. Capture what the saved file actually says."
+    "title": "Notebook Reproducibility Capture",
+    "description": "Static Jupyter notebook reproducibility capture for DeepSeek Harness: inspects .ipynb kernel, execution order, imports, seeds, paths, and outputs, and seals REP evidence cards.",
+    "detail": "Provides nb_analyze, nb_capture, and nb_card to statically inspect .ipynb JSON and adjacent environment files (requirements.txt, environment.yml, pyproject.toml, renv.lock, Dockerfile), record SHA-256 hashes as immutable REP evidence, and emit Markdown and SARIF 2.1.0 reports."
   }
 }
