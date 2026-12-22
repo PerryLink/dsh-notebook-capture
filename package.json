@@ -1,6 +1,6 @@
 {
   "name": "dsh-notebook-capture",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Static notebook reproducibility capture for DeepSeek Harness: inspects .ipynb JSON for kernel, cell counts, execution order, imports, runtime installs, seeds, absolute paths and output state, hashes environment files, and emits REP evidence, Markdown and SARIF.",
   "author": "PerryLink contributors",
   "repository": {
