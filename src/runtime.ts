@@ -18,7 +18,7 @@ import {
   type Evidence,
   type ResearchRecord,
   type Snapshot,
-} from '@perrylink/dsh-research-core'
+} from 'dsh-research-core'
 import type { ResolvedConfig } from './config.ts'
 import { analyzeNotebook, NotebookError, parseNotebook, type NotebookAnalysis } from './analyze.ts'
 import { buildCapture, type NotebookCapture } from './capture.ts'
