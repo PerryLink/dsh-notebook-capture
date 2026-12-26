@@ -24,10 +24,13 @@
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-notebook-capture
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-notebook-capture
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-notebook-capture
 ```
 
-随后可在对话中依次使用 `nb_analyze` 静态检查、`nb_capture` 采集哈希与 REP 证据、`nb_card` 生成审阅报告卡。
+安装后在对话中直接试一句：`用 nb_analyze 静态检查 ./analysis.ipynb 的执行顺序与随机种子缺口，再用 nb_card 生成审阅报告卡`（需要封存哈希证据时可调用 `nb_capture`）。
 
 ## 核心能力
 

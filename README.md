@@ -24,10 +24,13 @@ Install the plugin alongside the shared research core peer:
 
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-notebook-capture
+# macOS / Linux
 dsh --profile <name> --dump-config | grep dsh-notebook-capture
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-notebook-capture
 ```
 
-Ask the agent to inspect a workspace notebook with `nb_analyze`, seal its hashes with `nb_capture`, and render a reviewable summary with `nb_card`.
+Try a first prompt in chat: `Run nb_analyze on ./analysis.ipynb to check execution order and missing seeds, then render a capture card with nb_card` (or seal hashes via `nb_capture`).
 
 ## Core Capabilities
 

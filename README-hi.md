@@ -25,6 +25,8 @@ Verified on DeepSeek Harness `dsh-v0.4.0-alpha.1` · Node `>=24.9.0 <25` · Peer
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-notebook-capture
 dsh --profile <name> --dump-config | grep dsh-notebook-capture
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-notebook-capture
 ```
 
 एजेंट से `nb_analyze` के साथ कार्यक्षेत्र नोटबुक का निरीक्षण करने, `nb_capture` के साथ उसके हैश सील करने और `nb_card` के साथ समीक्षा योग्य सारांश रेंडर करने के लिए कहें।

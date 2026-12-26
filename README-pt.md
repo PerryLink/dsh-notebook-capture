@@ -25,6 +25,8 @@ Instale o plugin junto com o peer compartilhado do núcleo de pesquisa:
 ```sh
 dsh plugin --profile <name> add dsh-research-core dsh-notebook-capture
 dsh --profile <name> --dump-config | grep dsh-notebook-capture
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String dsh-notebook-capture
 ```
 
 Peça ao agente para inspecionar um notebook do espaço de trabalho com `nb_analyze`, selar seus hashes com `nb_capture` e renderizar um resumo revisável com `nb_card`.
