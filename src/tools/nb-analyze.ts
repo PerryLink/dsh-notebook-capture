@@ -30,6 +30,7 @@ export function makeNbAnalyzeTool(runtime: NotebookRuntime) {
       '',
       'Reports kernel/language version, code vs markdown cells, execution order (out-of-order and never-run cells), imports, runtime package installs, random seeds, absolute path literals, and whether outputs were saved. Every finding is about the saved file, not about whether the analysis is correct.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       text: { type: 'string', description: 'Notebook JSON text (mutually exclusive with path).' },
       path: { type: 'string', description: 'Workspace-relative .ipynb file.' },
@@ -47,7 +48,8 @@ export function makeNbAnalyzeTool(runtime: NotebookRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'nb_analyze aborted' } }
       const request = args as { text?: string; path?: string }
       try {
         return { ok: true as const, analysis: (await runtime.analyze(request)) as never }

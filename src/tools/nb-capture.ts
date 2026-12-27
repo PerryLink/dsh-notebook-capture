@@ -32,6 +32,7 @@ export function makeNbCaptureTool(runtime: NotebookRuntime) {
       '',
       'Hashes the notebook (sha256) and every environment declaration next to it (requirements.txt, environment.yml, pyproject.toml, renv.lock …), runs the structural analysis, stores the notebook as immutable REP evidence with one check per issue, and writes a record whose artifacts are the notebook and environment hashes.',
     ].join('\n'),
+    isConcurrencySafe: (args: unknown) => (args as { persist?: boolean } | undefined)?.persist === false,
     parameters: {
       path: { type: 'string', required: true, description: 'Workspace-relative .ipynb file.' },
       persist: { type: 'boolean', description: 'Store evidence + record (default true).' },
@@ -49,7 +50,8 @@ export function makeNbCaptureTool(runtime: NotebookRuntime) {
         ]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'nb_capture cancelled' } }
       const request = args as { path?: string; persist?: boolean }
       try {
         const result = await runtime.capture({

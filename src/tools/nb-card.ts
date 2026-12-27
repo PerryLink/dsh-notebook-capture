@@ -65,6 +65,7 @@ export function makeNbCardTool() {
       '',
       'The card lists the notebook hash, kernel, environment declarations with hashes, imports, recorded seeds, and each issue with a concrete suggestion. It repeats that the card proves what the file says, not that the notebook reproduces its outputs.',
     ].join('\n'),
+    isConcurrencySafe: () => true,
     parameters: {
       capture: { type: 'json', required: true, description: 'The capture from nb_capture.' },
     },
@@ -76,7 +77,8 @@ export function makeNbCardTool() {
         return [{ type: 'text', text: result.markdown }]
       },
     },
-    async execute(args: unknown) {
+    async execute(args: unknown, exec?: { signal?: AbortSignal }) {
+      if (exec?.signal?.aborted) return { ok: false as const, error: { code: 'ABORTED', message: 'nb_card aborted' } }
       const request = args as { capture?: unknown }
       if (!isCapture(request.capture)) {
         return { ok: false as const, error: { code: 'INVALID_INPUT', message: 'pass the capture object from nb_capture' } }
