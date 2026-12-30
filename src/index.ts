@@ -15,6 +15,7 @@ import { NotebookRuntime, type EvidencePort } from './runtime.ts'
 import { makeNbAnalyzeTool } from './tools/nb-analyze.ts'
 import { makeNbCaptureTool } from './tools/nb-capture.ts'
 import { makeNbCardTool } from './tools/nb-card.ts'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 /** Cordis plugin name. */
 export const name = 'notebook-capture'
@@ -43,8 +44,8 @@ export { makeNbCardTool } from './tools/nb-card.ts'
  * @param config - raw plugin config.
  */
 export function apply(ctx: Context, config: ConfigShape): void {
+  if (!isFiberLive(ctx)) return
   const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
-  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const resolved = resolveConfig(config)
   const logger = ctx.logger('notebook-capture')
   if (!resolved.enabled) {
