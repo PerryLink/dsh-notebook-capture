@@ -205,9 +205,9 @@ export class NotebookRuntime {
       const record = await port.buildRecord({ evidenceIds: [evidence.evidenceId], artifacts })
       if (!validateRep(record).ok) throw new NbError('STORE_ERROR', 'refusing to write an invalid REP record')
       const directory = path.join(this.config.root, 'records')
-      await mkdir(directory, { recursive: true })
+      await mkdir(directory, { recursive: true, mode: 0o700 })
       const recordPath = path.join(directory, `${evidence.evidenceId}.rep.json`)
-      await writeFile(recordPath, `${JSON.stringify(record, null, 2)}\n`, 'utf8')
+      await writeFile(recordPath, `${JSON.stringify(record, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 })
       return { capture, evidenceId: evidence.evidenceId, recordPath }
     } catch (error) {
       if (error instanceof NbError) throw error
